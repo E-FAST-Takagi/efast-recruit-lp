@@ -1,57 +1,67 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Briefcase, TrendingUp, Users } from "lucide-react";
 
 const values = [
     {
-        icon: Briefcase,
-        title: "実戦でのビジネス経験",
-        description: "実際のプロジェクトに関わり、机上では得られない経験を積む",
+        label: "Card 01｜主体性（Agency）",
+        title: "決める側に立つ",
+        body: "会議に出て、意見を出し、判断に関わる。\n用意された答えをなぞるのではなく、\n自分の選択が前に進むかどうかを左右する立場を経験する。",
     },
     {
-        icon: TrendingUp,
-        title: "就活で語れる実績",
-        description: "結果とプロセスを説明できる具体的な実績を得る",
-        highlight: true,
+        label: "Card 02｜社会基準（Standard）",
+        title: "社会の基準で評価される",
+        body: "やったかどうかでは終わらない。\n数字や反応という外部基準で結果が返り、\n判断の良し悪しがはっきり分かる環境に身を置く。",
     },
     {
-        icon: Users,
-        title: "学生主体の意思決定",
-        description: "自分たちで考え、選び、行動する経験",
+        label: "Card 03｜継続価値（Continuity）",
+        title: "大学の外と向き合う",
+        body: "学生同士で完結しない。\n実際に動いている社会と接しながら、\n卒業後も変わらない判断軸をつくっていく。",
     },
 ];
 
-export default function ValueCards() {
+export default function ValueSection() {
     return (
-        <section className="py-24 bg-gray-50">
-            <div className="container mx-auto px-4">
-                <div className="text-center mb-16">
-                    <h2 className="text-3xl md:text-5xl font-bold text-primary-dark leading-tight">
-                        大学生活、<br />
-                        このままで終わっていい？
+        <section className="py-20 md:py-28 lg:py-36 bg-white">
+            <div className="container-wide">
+                {/* ヘッダー */}
+                <motion.div
+                    initial={{ opacity: 0, y: 20 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true }}
+                    className="mb-16 md:mb-20"
+                >
+                    <h2 className="heading-lg text-gray-900 mb-4">
+                        E-FASTで経験すること
                     </h2>
-                </div>
+                    <p className="text-gray-500 text-lg">
+                        ビジネス社会で通用する立ち位置が残る
+                    </p>
+                </motion.div>
 
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-6xl mx-auto">
+                {/* 3カード */}
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8">
                     {values.map((item, index) => (
                         <motion.div
                             key={index}
-                            initial={{ opacity: 0, y: 20 }}
+                            initial={{ opacity: 0, y: 30 }}
                             whileInView={{ opacity: 1, y: 0 }}
                             viewport={{ once: true }}
-                            transition={{ delay: index * 0.2, duration: 0.5 }}
-                            className={`p-8 rounded-2xl border ${item.highlight
-                                ? "bg-white border-primary border-t-4 shadow-xl translate-y-[-10px] md:scale-105 z-10"
-                                : "bg-white border-gray-100 shadow-sm"
-                                }`}
+                            transition={{ delay: index * 0.15, duration: 0.6 }}
+                            className="group p-8 bg-gray-50 rounded-xl border border-gray-100 hover:bg-gray-900 hover:border-gray-900 transition-all duration-300"
                         >
-                            <div className={`w-14 h-14 rounded-full flex items-center justify-center mb-6 ${item.highlight ? "bg-primary text-white" : "bg-gray-100 text-gray-600"
-                                }`}>
-                                <item.icon className="w-7 h-7" />
-                            </div>
-                            <h3 className="text-xl font-bold mb-4 text-primary-dark">{item.title}</h3>
-                            <p className="text-gray-600 leading-relaxed">{item.description}</p>
+                            {/* ラベル */}
+                            <span className="text-xs tracking-wide text-gray-400 group-hover:text-gray-500 transition-colors">
+                                {item.label}
+                            </span>
+                            {/* タイトル */}
+                            <h3 className="text-xl font-bold text-gray-900 group-hover:text-white mt-4 mb-4 transition-colors">
+                                {item.title}
+                            </h3>
+                            {/* 本文 */}
+                            <p className="text-gray-600 group-hover:text-gray-300 text-sm leading-relaxed whitespace-pre-line transition-colors">
+                                {item.body}
+                            </p>
                         </motion.div>
                     ))}
                 </div>

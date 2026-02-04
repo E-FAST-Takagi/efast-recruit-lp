@@ -1,16 +1,10 @@
 import type { Metadata } from "next";
-import { Noto_Sans_JP } from "next/font/google";
 import "./globals.css";
 
-const notoSansJP = Noto_Sans_JP({
-    subsets: ["latin"],
-    weight: ["400", "700"],
-    variable: "--font-noto-sans-jp",
-});
-
 export const metadata: Metadata = {
-    title: "E-FAST Recruitment | 学生が主役となり、社会に価値を生み出す",
-    description: "E-FASTは、学生主体で運営される実践型ビジネスコミュニティです。",
+    title: "E-FAST｜学生向け",
+    description:
+        "学生主体で運営される実践型ビジネスコミュニティ E-FAST。大学では触れられない本物のビジネスの現場に立ち、学生のまま、価値を生み出す力をつける。",
 };
 
 export default function RootLayout({
@@ -20,7 +14,8 @@ export default function RootLayout({
 }>) {
     return (
         <html lang="ja">
-            <body className={notoSansJP.className}>{children}</body>
+            <body className="font-sans antialiased">{children}</body>
         </html>
     );
 }
+
