@@ -18,7 +18,7 @@ export default function Hero() {
                         className="max-w-xl"
                     >
                         {/* メインコピー */}
-                        <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-foreground leading-tight tracking-tight mb-6">
+                        <h1 className="text-4xl md:text-5xl lg:text-7xl font-bold text-foreground leading-tight tracking-tight mb-8">
                             <span className="text-primary">次の社会</span>を<br />つくる側へ。
                         </h1>
 
@@ -46,7 +46,7 @@ export default function Hero() {
                             initial={{ opacity: 0, y: 20 }}
                             animate={{ opacity: 1, y: 0 }}
                             transition={{ delay: 0.5, duration: 0.8 }}
-                            className="group inline-flex items-center gap-3 px-8 py-4 bg-primary text-white font-bold text-lg rounded-full transition-all hover:bg-primary-dark hover:shadow-lg hover:-translate-y-1"
+                            className="group inline-flex items-center gap-3 px-8 py-4 bg-primary text-white font-bold text-lg rounded-full shadow-lg shadow-primary/30 transition-all hover:bg-primary-dark hover:scale-105 hover:shadow-xl"
                         >
                             説明会に参加する
                             <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
@@ -60,13 +60,17 @@ export default function Hero() {
                 {/* 右側: ビジュアル */}
                 <div className="flex-1 relative min-h-[50vh] lg:min-h-screen order-1 lg:order-2">
                     <div className="absolute inset-0 bg-primary/5 z-10 mix-blend-overlay pointer-events-none" />
-                    <Image
-                        src="/images/hero.jpg"
-                        alt="議論する学生たち"
-                        fill
-                        className="object-cover"
-                        priority
-                    />
+                    {/* Note: User should insure /images/hero.jpg exists or replace with valid path */}
+                    <div className="relative w-full h-full bg-gray-100">
+                        {/* Placeholder for Hero Image if file missing, otherwise Image component */}
+                        <Image
+                            src="/images/hero.jpg"
+                            alt="議論する学生たち"
+                            fill
+                            className="object-cover"
+                            priority
+                        />
+                    </div>
                     {/* オーバーレイ */}
                     <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-white/90 lg:bg-gradient-to-r lg:from-white lg:via-white/20 lg:to-transparent" />
                 </div>

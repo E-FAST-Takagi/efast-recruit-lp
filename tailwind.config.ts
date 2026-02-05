@@ -12,9 +12,9 @@ const config: Config = {
                 background: "#FFFFFF",
                 foreground: "#000000", // Basic Black for high contrast
                 primary: {
-                    DEFAULT: "#007AFF", // Bright Blue
-                    light: "#5AC8FA",
-                    dark: "#0056B3",
+                    DEFAULT: "#004aad", // Updated Brand Blue
+                    light: "#337ab7",
+                    dark: "#00337a",
                 },
                 accent: {
                     DEFAULT: "#FFCC00", // Complementary Bright Yellow/Orange for accents if needed
