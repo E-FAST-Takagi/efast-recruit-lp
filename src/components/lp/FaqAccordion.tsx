@@ -42,13 +42,13 @@ export default function FaqSection() {
                     initial={{ opacity: 0, y: 20 }}
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}
-                    className="heading-lg text-gray-900 mb-12 md:mb-16"
+                    className="heading-lg text-foreground mb-12 md:mb-16 text-center"
                 >
                     よくある質問
                 </motion.h2>
 
                 {/* アコーディオン */}
-                <div className="divide-y divide-gray-100">
+                <div className="divide-y divide-gray-100 border-t border-b border-gray-100">
                     {faqItems.map((item, index) => (
                         <motion.div
                             key={index}
@@ -60,16 +60,16 @@ export default function FaqSection() {
                         >
                             <button
                                 onClick={() => toggle(index)}
-                                className="w-full flex items-start justify-between gap-4 text-left"
+                                className="w-full flex items-start justify-between gap-4 text-left group"
                             >
-                                <span className="text-lg font-medium text-gray-900">
+                                <span className={`text-lg font-bold transition-colors ${openIndex === index ? "text-primary" : "text-foreground group-hover:text-primary/70"}`}>
                                     {item.q}
                                 </span>
                                 <span className="flex-shrink-0 mt-1">
                                     {openIndex === index ? (
-                                        <Minus className="w-5 h-5 text-gray-400" />
+                                        <Minus className="w-6 h-6 text-primary" />
                                     ) : (
-                                        <Plus className="w-5 h-5 text-gray-400" />
+                                        <Plus className="w-6 h-6 text-gray-400 group-hover:text-primary transition-colors" />
                                     )}
                                 </span>
                             </button>
@@ -82,7 +82,7 @@ export default function FaqSection() {
                                         transition={{ duration: 0.3 }}
                                         className="overflow-hidden"
                                     >
-                                        <p className="mt-4 text-gray-600 leading-relaxed whitespace-pre-line">
+                                        <p className="mt-4 text-gray-600 leading-relaxed whitespace-pre-line pl-0 md:pl-0">
                                             {item.a}
                                         </p>
                                     </motion.div>

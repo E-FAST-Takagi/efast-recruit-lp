@@ -21,7 +21,7 @@ export default function GallerySection() {
                     initial={{ opacity: 0, y: 20 }}
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}
-                    className="text-sm tracking-widest text-gray-400 uppercase mb-12"
+                    className="text-sm font-bold tracking-widest text-primary uppercase mb-12 text-center md:text-left"
                 >
                     Gallery
                 </motion.h2>
@@ -35,21 +35,21 @@ export default function GallerySection() {
                             whileInView={{ opacity: 1, scale: 1 }}
                             viewport={{ once: true }}
                             transition={{ delay: index * 0.1, duration: 0.6 }}
-                            className={`relative overflow-hidden rounded-lg ${
-                                index === 0 || index === 5
+                            className={`relative overflow-hidden rounded-2xl ${index === 0 || index === 5
                                     ? "md:col-span-2 aspect-[16/9]"
                                     : "aspect-square"
-                            }`}
+                                }`}
                         >
+                            <div className="absolute inset-0 bg-gray-200 animate-pulse" />
                             <Image
                                 src={item.asset}
                                 alt={item.caption}
                                 fill
-                                className="object-cover transition-transform duration-500 hover:scale-105"
+                                className="object-cover transition-transform duration-700 hover:scale-110"
                             />
                             {/* キャプション */}
-                            <div className="absolute bottom-0 left-0 right-0 p-4 bg-gradient-to-t from-black/60 to-transparent">
-                                <span className="text-xs tracking-widest text-white/80 uppercase">
+                            <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-0 hover:opacity-100 transition-opacity duration-300 flex items-end p-6">
+                                <span className="text-sm font-bold tracking-widest text-white uppercase translate-y-2 group-hover:translate-y-0 transition-transform">
                                     {item.caption}
                                 </span>
                             </div>

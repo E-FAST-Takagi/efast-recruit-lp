@@ -15,7 +15,7 @@ export default function StatementSection() {
                     <h2 className="heading-lg text-gray-900 mb-10">
                         この場所で起きていること
                     </h2>
-                    <div className="body-lg text-gray-600 leading-loose">
+                    <div className="body-lg text-gray-700 leading-loose">
                         <p className="mb-6">
                             考えたことを、形にする。
                             <br />

@@ -29,13 +29,16 @@ export default function FlowSection() {
                     initial={{ opacity: 0, y: 20 }}
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}
-                    className="heading-lg text-gray-900 mb-16 md:mb-20"
+                    className="heading-lg text-foreground mb-16 md:mb-20 text-center"
                 >
                     参加までの流れ
                 </motion.h2>
 
                 {/* ステップ */}
-                <div className="space-y-12 md:space-y-16">
+                <div className="relative space-y-12 md:space-y-0 md:grid md:grid-cols-3 md:gap-8">
+                    {/* Connecting Line (Desktop) */}
+                    <div className="hidden md:block absolute top-[2.5rem] left-0 right-0 h-0.5 bg-gray-200 -z-10" />
+
                     {steps.map((item, index) => (
                         <motion.div
                             key={index}
@@ -43,21 +46,20 @@ export default function FlowSection() {
                             whileInView={{ opacity: 1, y: 0 }}
                             viewport={{ once: true }}
                             transition={{ delay: index * 0.15, duration: 0.6 }}
-                            className="flex gap-6 md:gap-10"
+                            className="flex flex-col items-center text-center bg-white md:bg-transparent p-6 md:p-0 rounded-2xl md:rounded-none shadow-sm md:shadow-none"
                         >
-                            {/* 大きな番号 */}
-                            <div className="text-5xl md:text-6xl lg:text-7xl font-bold text-gray-200 leading-none">
+                            {/* Number Circle */}
+                            <div className="w-20 h-20 rounded-full bg-white border-4 border-primary/10 flex items-center justify-center text-2xl font-bold text-primary mb-6 shadow-sm z-10 relative">
                                 {item.step}
                             </div>
+
                             {/* コンテンツ */}
-                            <div className="flex-1 pt-2">
-                                <h3 className="text-xl md:text-2xl font-bold text-gray-900 mb-3">
-                                    {item.title}
-                                </h3>
-                                <p className="text-sm text-gray-400 leading-relaxed">
-                                    {item.caption}
-                                </p>
-                            </div>
+                            <h3 className="text-xl font-bold text-foreground mb-3">
+                                {item.title}
+                            </h3>
+                            <p className="text-sm text-gray-500 leading-relaxed font-medium">
+                                {item.caption}
+                            </p>
                         </motion.div>
                     ))}
                 </div>

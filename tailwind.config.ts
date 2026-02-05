@@ -10,23 +10,30 @@ const config: Config = {
         extend: {
             colors: {
                 background: "#FFFFFF",
-                foreground: "#0B0F19", // Deep Navy/Black
+                foreground: "#000000", // Basic Black for high contrast
                 primary: {
-                    DEFAULT: "#003366", // Intelligent Blue
-                    light: "#004aad",
-                    dark: "#001a33",
+                    DEFAULT: "#007AFF", // Bright Blue
+                    light: "#5AC8FA",
+                    dark: "#0056B3",
                 },
                 accent: {
-                    DEFAULT: "#5de0e6", // Electric Blue
+                    DEFAULT: "#FFCC00", // Complementary Bright Yellow/Orange for accents if needed
                 },
                 grey: {
+                    50: "#F9FAFB",
                     100: "#F3F4F6",
                     200: "#E5E7EB",
                     800: "#1F2937",
                 }
             },
             fontFamily: {
-                sans: ["var(--font-noto-sans-jp)", "sans-serif"],
+                sans: [
+                    "Meiryo",
+                    "Hiragino Kaku Gothic ProN",
+                    "Hiragino Sans",
+                    "Verdana",
+                    "sans-serif"
+                ],
             },
         },
     },
