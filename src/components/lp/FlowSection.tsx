@@ -1,76 +1,111 @@
 "use client";
 
 import { motion } from "framer-motion";
+import { ArrowRight } from "lucide-react";
 
 const steps = [
     {
         step: "01",
+        label: "ENTRY",
         title: "説明会に申し込む",
-        caption: "オンライン開催 / 所要時間：約60分 / 参加費：無料",
+        captions: ["オンライン開催", "所要時間：約60分", "参加費：無料"],
     },
     {
         step: "02",
+        label: "KNOW",
         title: "E-FASTを知る",
-        caption: "E-FASTの考え方 / 実際の活動内容 / 質問タイムあり",
+        captions: ["E-FASTの考え方", "実際の活動内容", "質問タイムあり"],
     },
     {
         step: "03",
+        label: "START",
         title: "踏み出す",
-        caption: "無理な勧誘無し / その場で決める必要無し",
+        captions: ["無理な勧誘無し", "その場で決める必要無し"],
     },
 ];
 
 export default function FlowSection() {
     return (
-        <section className="py-32 md:py-48 lg:py-60 bg-gray-50 relative overflow-hidden">
-            {/* Background Path/Wave */}
-            <svg className="absolute top-1/2 left-0 w-full h-[600px] -translate-y-1/2 -z-10 opacity-10 pointer-events-none" viewBox="0 0 1440 320" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <path d="M0,160L48,170.7C96,181,192,203,288,197.3C384,192,480,160,576,144C672,128,768,128,864,138.7C960,149,1056,171,1152,176C1248,181,1344,171,1392,165.3L1440,160" stroke="#007AFF" strokeWidth="4" strokeDasharray="20 20" />
-            </svg>
+        <section className="py-32 md:py-48 lg:py-60 bg-white relative overflow-hidden">
+            {/* 背景装飾: 巨大な数字の透かし */}
+            <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 text-[30vw] font-black text-gray-50 leading-none select-none pointer-events-none -z-10">
+                PATH
+            </div>
 
             <div className="container-wide">
                 {/* ヘッダー */}
-                <motion.h2
-                    initial={{ opacity: 0, scale: 0.9 }}
-                    whileInView={{ opacity: 1, scale: 1 }}
+                <motion.div
+                    initial={{ opacity: 0, y: 20 }}
+                    whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}
-                    className="text-4xl md:text-6xl font-bold text-foreground mb-24 md:mb-32 text-center"
+                    className="text-center mb-24 md:mb-40"
                 >
-                    参加までの流れ
-                </motion.h2>
+                    <span className="text-sm font-bold tracking-[0.2em] text-primary uppercase block mb-4">
+                        Process
+                    </span>
+                    <h2 className="text-3xl md:text-5xl lg:text-6xl font-bold text-foreground leading-tight">
+                        参加までの3ステップ
+                    </h2>
+                </motion.div>
 
-                {/* ステップ grid */}
-                <div className="relative grid grid-cols-1 md:grid-cols-3 gap-12 lg:gap-20">
-                    {/* Connecting Line (Desktop) - adjusted to be behind */}
-                    <div className="hidden md:block absolute top-[4rem] left-[10%] right-[10%] h-1 bg-gradient-to-r from-gray-200 via-primary/30 to-gray-200 -z-10 rounded-full" />
-
+                {/* ステップ */}
+                <div className="grid grid-cols-1 lg:grid-cols-3 gap-12 lg:gap-16 max-w-7xl mx-auto">
                     {steps.map((item, index) => (
-                        <motion.div
-                            key={index}
-                            initial={{ opacity: 0, y: 50 }}
-                            whileInView={{ opacity: 1, y: 0 }}
-                            viewport={{ once: true }}
-                            transition={{ delay: index * 0.2, duration: 0.8 }}
-                            className="flex flex-col items-center text-center relative"
-                        >
-                            {/* Number Circle (Huge) */}
-                            <div className="w-32 h-32 md:w-40 md:h-40 rounded-full bg-white border-[6px] border-primary flex items-center justify-center text-5xl md:text-6xl font-bold text-primary mb-10 shadow-xl relative z-10 transition-transform hover:scale-105 duration-300">
-                                {item.step}
-                            </div>
+                        <div key={index} className="flex h-full">
+                            <motion.div
+                                initial={{ opacity: 0, x: -20 }}
+                                whileInView={{ opacity: 1, x: 0 }}
+                                viewport={{ once: true }}
+                                transition={{
+                                    delay: index * 0.2,
+                                    duration: 0.8,
+                                }}
+                                className="flex-1 group relative pb-12 lg:pb-0 h-full"
+                            >
+                                {/* 数字とラベルの背景テキスト (さらに大きく) */}
+                                <div className="absolute -top-14 -left-6 text-8xl md:text-9xl font-black text-primary/5 group-hover:text-primary/10 transition-colors duration-500 italic select-none pointer-events-none">
+                                    {item.step}
+                                </div>
 
-                            {/* コンテンツ */}
-                            <div className="bg-white p-8 md:p-10 rounded-3xl shadow-sm w-full border border-gray-100 hover:border-primary/20 transition-all">
-                                <h3 className="text-2xl md:text-3xl font-bold text-foreground mb-4">
-                                    {item.title}
-                                </h3>
-                                <p className="text-base md:text-lg text-gray-500 leading-relaxed font-medium">
-                                    {item.caption}
-                                </p>
-                            </div>
-                        </motion.div>
+                                <div className="bg-gray-50/50 backdrop-blur-sm p-12 md:p-16 rounded-[2.5rem] border border-gray-100 hover:border-primary/40 transition-all duration-500 hover:shadow-[0_40px_80px_-15px_rgba(0,0,0,0.05)] relative z-10 w-full h-full flex flex-col">
+                                    <div className="flex items-center gap-5 mb-8">
+                                        <span className="w-14 h-14 rounded-full bg-primary text-white flex items-center justify-center font-bold text-2xl shadow-xl shadow-primary/20">
+                                            {index + 1}
+                                        </span>
+                                        <span className="text-xs font-bold tracking-[0.4em] text-primary/40 uppercase">
+                                            {item.label}
+                                        </span>
+                                    </div>
+
+                                    <h3 className="text-2xl md:text-3xl font-bold text-foreground mb-10 group-hover:text-primary transition-colors min-h-[3rem] flex items-center">
+                                        {item.title}
+                                    </h3>
+
+                                    {/* キャプション */}
+                                    <div className="flex flex-col gap-4 mt-auto">
+                                        {item.captions.map((cap, i) => (
+                                            <div key={i} className="flex items-center gap-4">
+                                                <div className="w-2 h-2 rounded-full bg-primary/20" />
+                                                <span className="text-lg text-gray-500 font-bold">
+                                                    {cap}
+                                                </span>
+                                            </div>
+                                        ))}
+                                    </div>
+                                </div>
+
+                                {/* LG以上での接続矢印 (位置調整) */}
+                                {index < steps.length - 1 && (
+                                    <div className="hidden lg:flex absolute -right-12 top-1/2 -translate-y-1/2 z-20 w-14 h-14 rounded-full bg-white shadow-2xl border border-gray-50 items-center justify-center text-primary/40 group-hover:text-primary group-hover:scale-110 transition-all duration-500">
+                                        <ArrowRight className="w-8 h-8" />
+                                    </div>
+                                )}
+                            </motion.div>
+                        </div>
                     ))}
                 </div>
             </div>
         </section>
     );
 }
+

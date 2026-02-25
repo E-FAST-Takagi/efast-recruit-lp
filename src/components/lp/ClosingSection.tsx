@@ -13,8 +13,8 @@ export default function FinalCtaSection() {
           viewport={{ once: true }}
           transition={{ duration: 0.8 }}
         >
-          <h2 className="heading-xl text-white mb-10">
-            次の社会をつくる側へ。
+          <h2 className="text-3xl md:text-5xl lg:text-7xl font-bold text-white mb-12 md:mb-16 leading-tight tracking-tighter">
+            次の社会を、<br className="md:hidden" />つくる側へ。
           </h2>
           {/* CTA */}
           <a
@@ -26,7 +26,7 @@ export default function FinalCtaSection() {
             説明会に参加する
             <ArrowRight className="w-6 h-6 group-hover:translate-x-1 transition-transform" />
           </a>
-          <p className="mt-6 text-base text-white/60">
+          <p className="mt-8 text-base md:text-lg text-white/80 font-bold drop-shadow-sm">
             まずは、話を聞くだけ。
           </p>
         </motion.div>

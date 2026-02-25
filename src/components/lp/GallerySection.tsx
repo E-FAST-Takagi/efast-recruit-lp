@@ -12,51 +12,70 @@ const galleryItems = [
     { caption: "Build", asset: "/images/gallery-06.jpg" },
 ];
 
+// 無限ループのために2回分用意
+const doubledItems = [...galleryItems, ...galleryItems];
+
 export default function GallerySection() {
     return (
-        <section className="py-20 md:py-28 lg:py-36 bg-white">
-            <div className="container-wide">
+        <section className="py-20 md:py-28 lg:py-36 bg-gray-50 overflow-hidden">
+            <div className="mb-12 md:mb-20 px-6">
                 {/* ヘッダー */}
-                <motion.h2
+                <motion.div
                     initial={{ opacity: 0, y: 20 }}
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}
-                    className="text-sm font-bold tracking-widest text-primary uppercase mb-12 text-center md:text-left"
+                    className="text-center"
                 >
-                    Gallery
-                </motion.h2>
+                    <span className="text-sm font-bold tracking-[0.2em] text-primary uppercase block mb-4">
+                        Gallery
+                    </span>
+                    <h2 className="text-3xl md:text-5xl lg:text-6xl font-bold text-foreground leading-tight">
+                        活動の断片
+                    </h2>
+                </motion.div>
+            </div>
 
-                {/* モザイクグリッド */}
-                <div className="grid grid-cols-2 md:grid-cols-3 gap-3 md:gap-4">
-                    {galleryItems.map((item, index) => (
-                        <motion.div
+            {/* 無限スクロールコンテナ */}
+            <div className="relative w-full flex overflow-hidden">
+                <motion.div
+                    className="flex shrink-0 gap-4 md:gap-6 px-2 md:px-3"
+                    animate={{ x: "-50%" }}
+                    transition={{
+                        duration: 40,
+                        ease: "linear",
+                        repeat: Infinity
+                    }}
+                >
+                    {doubledItems.map((item, index) => (
+                        <div
                             key={index}
-                            initial={{ opacity: 0, scale: 0.95 }}
-                            whileInView={{ opacity: 1, scale: 1 }}
-                            viewport={{ once: true }}
-                            transition={{ delay: index * 0.1, duration: 0.6 }}
-                            className={`relative overflow-hidden rounded-2xl ${index === 0 || index === 5
-                                    ? "md:col-span-2 aspect-[16/9]"
-                                    : "aspect-square"
-                                }`}
+                            className="relative w-[300px] md:w-[500px] lg:w-[700px] aspect-[4/3] md:aspect-[16/10] rounded-2xl md:rounded-[2rem] overflow-hidden group shadow-lg"
                         >
-                            <div className="absolute inset-0 bg-gray-200 animate-pulse" />
                             <Image
                                 src={item.asset}
                                 alt={item.caption}
                                 fill
-                                className="object-cover transition-transform duration-700 hover:scale-110"
+                                className="object-cover group-hover:scale-110 transition-transform duration-700"
                             />
-                            {/* キャプション */}
-                            <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-0 hover:opacity-100 transition-opacity duration-300 flex items-end p-6">
-                                <span className="text-sm font-bold tracking-widest text-white uppercase translate-y-2 group-hover:translate-y-0 transition-transform">
+                            {/* ホバー時のオーバーレイ */}
+                            <div className="absolute inset-0 bg-primary/20 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+                            <div className="absolute bottom-6 left-6 md:bottom-10 md:left-10 opacity-0 group-hover:opacity-100 transition-all duration-500 translate-y-4 group-hover:translate-y-0 text-white z-10">
+                                <span className="text-sm md:text-base font-bold tracking-[0.2em] uppercase">
                                     {item.caption}
                                 </span>
                             </div>
-                        </motion.div>
+                        </div>
                     ))}
-                </div>
+                </motion.div>
+            </div>
+
+            {/* 下部キャプション */}
+            <div className="mt-12 text-center">
+                <p className="text-gray-400 text-sm md:text-base font-medium">
+                    メンバーの活動の一部をご紹介 | スケールする日常
+                </p>
             </div>
         </section>
     );
 }
+

@@ -4,6 +4,7 @@ import GallerySection from "@/components/lp/GallerySection";
 import FlowSection from "@/components/lp/FlowSection";
 import StatementSection from "@/components/lp/StatementSection";
 import RelevanceSection from "@/components/lp/RelevanceSection";
+import BenefitsSection from "@/components/lp/BenefitsSection";
 import FaqSection from "@/components/lp/FaqAccordion";
 import FinalCtaSection from "@/components/lp/ClosingSection";
 
@@ -22,10 +23,13 @@ export default function Home() {
             <StatementSection />
             {/* 6. Self Relevance */}
             <RelevanceSection />
-            {/* 7. FAQ */}
+            {/* 7. Benefits */}
+            <BenefitsSection />
+            {/* 8. FAQ */}
             <FaqSection />
-            {/* 8. Final CTA */}
+            {/* 9. Final CTA */}
             <FinalCtaSection />
         </main>
     );
 }
+
